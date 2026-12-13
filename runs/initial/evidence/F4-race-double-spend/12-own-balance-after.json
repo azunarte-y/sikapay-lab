@@ -1,0 +1,53 @@
+{
+  "finding": "F4-race-double-spend",
+  "step": "own-balance-after",
+  "time_utc": "2026-12-13T20:35:02.585+00:00",
+  "elapsed_ms": 6.2,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:5055/api/v1/wallets/W-1001",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F4-race-double-spend",
+      "Authorization": "Bearer 1a13aa\u2026(redacted)"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "balance": 0.0,
+      "ghana_card": "GHA-000000001-1",
+      "owner": "Ama Tester",
+      "phone": "0240000001",
+      "recent": [
+        {
+          "amount": 100.0,
+          "dst": "W-1003",
+          "src": "W-1001"
+        },
+        {
+          "amount": 100.0,
+          "dst": "W-1003",
+          "src": "W-1001"
+        },
+        {
+          "amount": 100.0,
+          "dst": "W-1003",
+          "src": "W-1001"
+        },
+        {
+          "amount": 100.0,
+          "dst": "W-1003",
+          "src": "W-1001"
+        },
+        {
+          "amount": 100.0,
+          "dst": "W-1003",
+          "src": "W-1001"
+        }
+      ],
+      "wallet_id": "W-1001"
+    }
+  }
+}

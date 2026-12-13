@@ -1,0 +1,28 @@
+{
+  "finding": "F4-race-double-spend",
+  "step": "parallel-transfer-08",
+  "time_utc": "2026-12-13T20:35:02.569+00:00",
+  "elapsed_ms": 79.3,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/transfers",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F4-race-double-spend",
+      "Authorization": "Bearer 1a13aa\u2026(redacted)"
+    },
+    "json": {
+      "from_wallet": "W-1001",
+      "to_wallet": "W-1003",
+      "amount": 100.0
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "amount": 100.0,
+      "balance": 0.0,
+      "status": "sent"
+    }
+  }
+}

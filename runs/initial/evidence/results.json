@@ -1,0 +1,39 @@
+{
+  "label": "Initial test",
+  "target": "http://127.0.0.1:5055",
+  "lab_mode_reported": "vulnerable",
+  "started_utc": "2026-12-13T20:35:02.314+00:00",
+  "finished_utc": "2026-12-13T20:35:02.858+00:00",
+  "results": [
+    {
+      "id": "F1",
+      "key": "F1-bola-wallet-read",
+      "vulnerable": true,
+      "observed": "Tester account read another customer's wallet: name, phone, Ghana Card number, balance and recent transfers."
+    },
+    {
+      "id": "F2",
+      "key": "F2-mass-assignment-kyc",
+      "vulnerable": true,
+      "observed": "Self-service profile update raised KYC tier from 'minimum' to 'enhanced', lifting the daily limit from GHS 1,000 to GHS 50,000 with no KYC review."
+    },
+    {
+      "id": "F3",
+      "key": "F3-negative-transfer",
+      "vulnerable": true,
+      "observed": "A transfer of GHS -500 was accepted. Tester balance went from GHS 100.00 to GHS 600.00: money was pulled out of the other wallet. Funds were returned."
+    },
+    {
+      "id": "F4",
+      "key": "F4-race-double-spend",
+      "vulnerable": true,
+      "observed": "10 identical transfers of the full balance (GHS 100.00) were sent at once. 10 were accepted, so GHS 1,000.00 left a wallet that only held GHS 100.00. Ending balance: GHS 0.00."
+    },
+    {
+      "id": "F5",
+      "key": "F5-otp-no-lockout",
+      "vulnerable": true,
+      "observed": "60 wrong codes in a row on one challenge with no lockout or slowdown (~226/sec from one thread). All 10,000 four-digit codes could be tried in about 44 seconds, so anyone with a customer's PIN can get in without their phone."
+    }
+  ]
+}

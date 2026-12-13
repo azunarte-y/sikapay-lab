@@ -1,0 +1,25 @@
+{
+  "finding": "setup",
+  "step": "login",
+  "time_utc": "2026-12-13T20:35:03.340+00:00",
+  "elapsed_ms": 3.3,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/auth/login",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "setup"
+    },
+    "json": {
+      "phone": "0240000001",
+      "pin": "4821"
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "challenge_id": "639c180303e6e395",
+      "message": "OTP sent by SMS"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+framework,control,status,findings,run,tested_utc
+BoG CISD 2026,para 70(8) Multi-factor customer authentication,passing (as tested),F5,Retest after fixes,2026-12-13T20:35:03.461+00:00
+BoG CISD 2026,s.119 Web application and API testing,passing (as tested),F1 F2 F3 F4 F5,Retest after fixes,2026-12-13T20:35:03.461+00:00
+Ghana Act 843,s.28 Security measures for personal data,passing (as tested),F1,Retest after fixes,2026-12-13T20:35:03.461+00:00
+ISO 27001:2022,A.5.15 Access control,passing (as tested),F1,Retest after fixes,2026-12-13T20:35:03.461+00:00
+ISO 27001:2022,A.8.26 Application security requirements,passing (as tested),F3,Retest after fixes,2026-12-13T20:35:03.461+00:00
+ISO 27001:2022,A.8.28 Secure coding,passing (as tested),F2 F3 F4,Retest after fixes,2026-12-13T20:35:03.461+00:00
+ISO 27001:2022,A.8.29 Security testing in development and acceptance,passing (as tested),F4,Retest after fixes,2026-12-13T20:35:03.461+00:00
+ISO 27001:2022,A.8.3 Information access restriction,passing (as tested),F1 F2,Retest after fixes,2026-12-13T20:35:03.461+00:00
+ISO 27001:2022,A.8.5 Secure authentication,passing (as tested),F5,Retest after fixes,2026-12-13T20:35:03.461+00:00
+OWASP API 2023,API1 Broken object level authorization,passing (as tested),F1,Retest after fixes,2026-12-13T20:35:03.461+00:00
+OWASP API 2023,API2 Broken authentication,passing (as tested),F5,Retest after fixes,2026-12-13T20:35:03.461+00:00
+OWASP API 2023,API3 Broken object property level authorization,passing (as tested),F2,Retest after fixes,2026-12-13T20:35:03.461+00:00
+OWASP API 2023,API6 Unrestricted access to sensitive business flows,passing (as tested),F3 F4,Retest after fixes,2026-12-13T20:35:03.461+00:00
+PCI DSS 4.0.1,6.2.4 Prevent common software attacks,passing (as tested),F1 F3 F4,Retest after fixes,2026-12-13T20:35:03.461+00:00
+PCI DSS 4.0.1,8.3.4 Lock out after repeated invalid attempts,passing (as tested),F5,Retest after fixes,2026-12-13T20:35:03.461+00:00
+SOC 2,CC6.1 Logical access,passing (as tested),F1 F2 F5,Retest after fixes,2026-12-13T20:35:03.461+00:00
+SOC 2,CC8.1 Change management,passing (as tested),F2 F3,Retest after fixes,2026-12-13T20:35:03.461+00:00
+SOC 2,PI1.2 Processing inputs,passing (as tested),F3,Retest after fixes,2026-12-13T20:35:03.461+00:00
+SOC 2,PI1.3 Processing integrity,passing (as tested),F4,Retest after fixes,2026-12-13T20:35:03.461+00:00

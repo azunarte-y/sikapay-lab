@@ -1,0 +1,27 @@
+{
+  "finding": "F1-bola-wallet-read",
+  "step": "read-own-wallet",
+  "time_utc": "2026-12-13T20:35:03.347+00:00",
+  "elapsed_ms": 3.0,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:5055/api/v1/wallets/W-1001",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F1-bola-wallet-read",
+      "Authorization": "Bearer 8f312a\u2026(redacted)"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "balance": 100.0,
+      "ghana_card": "GHA-000000001-1",
+      "owner": "Ama Tester",
+      "phone": "0240000001",
+      "recent": [],
+      "wallet_id": "W-1001"
+    }
+  }
+}

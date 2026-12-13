@@ -1,0 +1,28 @@
+{
+  "finding": "F3-negative-transfer",
+  "step": "restore-funds",
+  "time_utc": "2026-12-13T20:35:02.469+00:00",
+  "elapsed_ms": 57.1,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/transfers",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F3-negative-transfer",
+      "Authorization": "Bearer 1a13aa\u2026(redacted)"
+    },
+    "json": {
+      "from_wallet": "W-1001",
+      "to_wallet": "W-1002",
+      "amount": 500.0
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "amount": 500.0,
+      "balance": 100.0,
+      "status": "sent"
+    }
+  }
+}

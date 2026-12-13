@@ -1,0 +1,39 @@
+{
+  "label": "Retest after fixes",
+  "target": "http://127.0.0.1:5055",
+  "lab_mode_reported": "fixed",
+  "started_utc": "2026-12-13T20:35:03.337+00:00",
+  "finished_utc": "2026-12-13T20:35:03.461+00:00",
+  "results": [
+    {
+      "id": "F1",
+      "key": "F1-bola-wallet-read",
+      "vulnerable": false,
+      "observed": "Request for another customer's wallet returned HTTP 404."
+    },
+    {
+      "id": "F2",
+      "key": "F2-mass-assignment-kyc",
+      "vulnerable": false,
+      "observed": "kyc_tier in the request body was ignored; tier unchanged."
+    },
+    {
+      "id": "F3",
+      "key": "F3-negative-transfer",
+      "vulnerable": false,
+      "observed": "Negative amount rejected with HTTP 400."
+    },
+    {
+      "id": "F4",
+      "key": "F4-race-double-spend",
+      "vulnerable": false,
+      "observed": "10 parallel transfers of the full balance: 1 accepted, the rest refused. No overspend."
+    },
+    {
+      "id": "F5",
+      "key": "F5-otp-no-lockout",
+      "vulnerable": false,
+      "observed": "Challenge locked after 5 wrong codes (HTTP 429). Login must restart."
+    }
+  ]
+}

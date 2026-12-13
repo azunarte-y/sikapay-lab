@@ -1,0 +1,25 @@
+{
+  "finding": "F5-otp-no-lockout",
+  "step": "login-second-account",
+  "time_utc": "2026-12-13T20:35:02.593+00:00",
+  "elapsed_ms": 5.5,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/auth/login",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F5-otp-no-lockout"
+    },
+    "json": {
+      "phone": "0240000002",
+      "pin": "1357"
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "challenge_id": "a226bc3aa9c91b39",
+      "message": "OTP sent by SMS"
+    }
+  }
+}

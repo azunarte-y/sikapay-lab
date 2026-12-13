@@ -1,0 +1,24 @@
+{
+  "finding": "setup",
+  "step": "otp",
+  "time_utc": "2026-12-13T20:35:03.343+00:00",
+  "elapsed_ms": 2.7,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/auth/otp",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "setup"
+    },
+    "json": {
+      "challenge_id": "639c180303e6e395",
+      "otp": "2413"
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "token": "8f312a3686c1a6ca4f51d2129ae7825422286c986b050dd5"
+    }
+  }
+}

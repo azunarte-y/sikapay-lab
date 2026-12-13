@@ -1,0 +1,9 @@
+{
+  "attempts": 6,
+  "status_counts": {
+    "401": 5,
+    "429": 1
+  },
+  "rate_per_sec_single_thread": 188.1,
+  "minutes_to_try_all_10000_codes_single_thread": 0.9
+}

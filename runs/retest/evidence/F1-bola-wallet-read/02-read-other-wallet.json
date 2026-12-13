@@ -1,0 +1,22 @@
+{
+  "finding": "F1-bola-wallet-read",
+  "step": "read-other-wallet",
+  "time_utc": "2026-12-13T20:35:03.351+00:00",
+  "elapsed_ms": 3.5,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:5055/api/v1/wallets/W-1002",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F1-bola-wallet-read",
+      "Authorization": "Bearer 8f312a\u2026(redacted)"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 404,
+    "json": {
+      "error": "not found"
+    }
+  }
+}

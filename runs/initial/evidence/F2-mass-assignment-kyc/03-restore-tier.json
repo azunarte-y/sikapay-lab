@@ -1,0 +1,28 @@
+{
+  "finding": "F2-mass-assignment-kyc",
+  "step": "restore-tier",
+  "time_utc": "2026-12-13T20:35:02.344+00:00",
+  "elapsed_ms": 3.4,
+  "request": {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:5055/api/v1/users/me",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F2-mass-assignment-kyc",
+      "Authorization": "Bearer 1a13aa\u2026(redacted)"
+    },
+    "json": {
+      "kyc_tier": "minimum"
+    }
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "daily_limit": 1000,
+      "display_name": "Ama Tester",
+      "id": 1,
+      "kyc_tier": "minimum",
+      "phone": "0240000001"
+    }
+  }
+}

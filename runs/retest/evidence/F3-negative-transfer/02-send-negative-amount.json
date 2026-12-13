@@ -1,0 +1,26 @@
+{
+  "finding": "F3-negative-transfer",
+  "step": "send-negative-amount",
+  "time_utc": "2026-12-13T20:35:03.365+00:00",
+  "elapsed_ms": 3.9,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/transfers",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F3-negative-transfer",
+      "Authorization": "Bearer 8f312a\u2026(redacted)"
+    },
+    "json": {
+      "from_wallet": "W-1001",
+      "to_wallet": "W-1002",
+      "amount": -500
+    }
+  },
+  "response": {
+    "status": 400,
+    "json": {
+      "error": "amount must be a positive value in pesewas"
+    }
+  }
+}

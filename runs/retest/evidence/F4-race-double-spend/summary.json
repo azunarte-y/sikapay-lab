@@ -1,0 +1,7 @@
+{
+  "starting_balance": 100.0,
+  "parallel_requests": 10,
+  "accepted": 1,
+  "total_sent": 100.0,
+  "ending_balance": 0.0
+}

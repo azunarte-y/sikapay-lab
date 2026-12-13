@@ -1,0 +1,405 @@
+{
+  "engagement": "SikaPay Lab: gray-box API penetration test",
+  "tester": "Azu Nartey",
+  "run_label": "Initial test",
+  "target": "http://127.0.0.1:5055",
+  "started_utc": "2026-12-13T20:35:02.314+00:00",
+  "finished_utc": "2026-12-13T20:35:02.858+00:00",
+  "packed_utc": "2026-12-13T20:35:02+00:00",
+  "hash_algorithm": "SHA-256",
+  "findings": [
+    {
+      "id": "F1",
+      "title": "Any customer can read any wallet, including Ghana Card numbers",
+      "rating": "High",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "status": "open",
+      "observed": "Tester account read another customer's wallet: name, phone, Ghana Card number, balance and recent transfers.",
+      "controls": {
+        "BoG CISD 2026": [
+          "s.119 Web application and API testing"
+        ],
+        "Ghana Act 843": [
+          "s.28 Security measures for personal data"
+        ],
+        "ISO 27001:2022": [
+          "A.8.3 Information access restriction",
+          "A.5.15 Access control"
+        ],
+        "SOC 2": [
+          "CC6.1 Logical access"
+        ],
+        "PCI DSS 4.0.1": [
+          "6.2.4 Prevent common software attacks"
+        ],
+        "OWASP API 2023": [
+          "API1 Broken object level authorization"
+        ]
+      },
+      "evidence": [
+        "evidence/F1-bola-wallet-read/01-read-own-wallet.json",
+        "evidence/F1-bola-wallet-read/02-read-other-wallet.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "Customers can raise their own KYC tier and daily limit",
+      "rating": "Medium",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "status": "open",
+      "observed": "Self-service profile update raised KYC tier from 'minimum' to 'enhanced', lifting the daily limit from GHS 1,000 to GHS 50,000 with no KYC review.",
+      "controls": {
+        "BoG CISD 2026": [
+          "s.119 Web application and API testing"
+        ],
+        "ISO 27001:2022": [
+          "A.8.28 Secure coding",
+          "A.8.3 Information access restriction"
+        ],
+        "SOC 2": [
+          "CC6.1 Logical access",
+          "CC8.1 Change management"
+        ],
+        "OWASP API 2023": [
+          "API3 Broken object property level authorization"
+        ]
+      },
+      "evidence": [
+        "evidence/F2-mass-assignment-kyc/01-profile-before.json",
+        "evidence/F2-mass-assignment-kyc/02-patch-kyc-tier.json",
+        "evidence/F2-mass-assignment-kyc/03-restore-tier.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Negative transfer amounts pull money out of other wallets",
+      "rating": "Critical",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "status": "open",
+      "observed": "A transfer of GHS -500 was accepted. Tester balance went from GHS 100.00 to GHS 600.00: money was pulled out of the other wallet. Funds were returned.",
+      "controls": {
+        "BoG CISD 2026": [
+          "s.119 Web application and API testing"
+        ],
+        "ISO 27001:2022": [
+          "A.8.26 Application security requirements",
+          "A.8.28 Secure coding"
+        ],
+        "SOC 2": [
+          "PI1.2 Processing inputs",
+          "CC8.1 Change management"
+        ],
+        "PCI DSS 4.0.1": [
+          "6.2.4 Prevent common software attacks"
+        ],
+        "OWASP API 2023": [
+          "API6 Unrestricted access to sensitive business flows"
+        ]
+      },
+      "evidence": [
+        "evidence/F3-negative-transfer/01-own-balance-before.json",
+        "evidence/F3-negative-transfer/02-send-negative-amount.json",
+        "evidence/F3-negative-transfer/03-own-balance-after.json",
+        "evidence/F3-negative-transfer/04-restore-funds.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Parallel transfers spend the same money many times",
+      "rating": "High",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "status": "open",
+      "observed": "10 identical transfers of the full balance (GHS 100.00) were sent at once. 10 were accepted, so GHS 1,000.00 left a wallet that only held GHS 100.00. Ending balance: GHS 0.00.",
+      "controls": {
+        "BoG CISD 2026": [
+          "s.119 Web application and API testing"
+        ],
+        "ISO 27001:2022": [
+          "A.8.28 Secure coding",
+          "A.8.29 Security testing in development and acceptance"
+        ],
+        "SOC 2": [
+          "PI1.3 Processing integrity"
+        ],
+        "PCI DSS 4.0.1": [
+          "6.2.4 Prevent common software attacks"
+        ],
+        "OWASP API 2023": [
+          "API6 Unrestricted access to sensitive business flows"
+        ]
+      },
+      "evidence": [
+        "evidence/F4-race-double-spend/01-own-balance-before.json",
+        "evidence/F4-race-double-spend/02-parallel-transfer-07.json",
+        "evidence/F4-race-double-spend/03-parallel-transfer-09.json",
+        "evidence/F4-race-double-spend/04-parallel-transfer-04.json",
+        "evidence/F4-race-double-spend/05-parallel-transfer-08.json",
+        "evidence/F4-race-double-spend/06-parallel-transfer-02.json",
+        "evidence/F4-race-double-spend/07-parallel-transfer-05.json",
+        "evidence/F4-race-double-spend/08-parallel-transfer-01.json",
+        "evidence/F4-race-double-spend/09-parallel-transfer-00.json",
+        "evidence/F4-race-double-spend/10-parallel-transfer-03.json",
+        "evidence/F4-race-double-spend/11-parallel-transfer-06.json",
+        "evidence/F4-race-double-spend/12-own-balance-after.json",
+        "evidence/F4-race-double-spend/summary.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "Login OTP can be guessed: no lockout, no rate limit",
+      "rating": "High",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "status": "open",
+      "observed": "60 wrong codes in a row on one challenge with no lockout or slowdown (~226/sec from one thread). All 10,000 four-digit codes could be tried in about 44 seconds, so anyone with a customer's PIN can get in without their phone.",
+      "controls": {
+        "BoG CISD 2026": [
+          "para 70(8) Multi-factor customer authentication",
+          "s.119 Web application and API testing"
+        ],
+        "ISO 27001:2022": [
+          "A.8.5 Secure authentication"
+        ],
+        "SOC 2": [
+          "CC6.1 Logical access"
+        ],
+        "PCI DSS 4.0.1": [
+          "8.3.4 Lock out after repeated invalid attempts"
+        ],
+        "OWASP API 2023": [
+          "API2 Broken authentication"
+        ]
+      },
+      "evidence": [
+        "evidence/F5-otp-no-lockout/01-login-second-account.json",
+        "evidence/F5-otp-no-lockout/02-guess-000.json",
+        "evidence/F5-otp-no-lockout/03-guess-001.json",
+        "evidence/F5-otp-no-lockout/04-guess-002.json",
+        "evidence/F5-otp-no-lockout/05-guess-003.json",
+        "evidence/F5-otp-no-lockout/06-guess-004.json",
+        "evidence/F5-otp-no-lockout/07-guess-005.json",
+        "evidence/F5-otp-no-lockout/08-guess-006.json",
+        "evidence/F5-otp-no-lockout/09-guess-007.json",
+        "evidence/F5-otp-no-lockout/10-guess-059.json",
+        "evidence/F5-otp-no-lockout/summary.json"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "evidence/F1-bola-wallet-read/01-read-own-wallet.json",
+      "sha256": "720dcd56c064c51ea1e5fb5acc1faf7703d5e06034e42a93e03e319502384281",
+      "bytes": 648,
+      "finding": "F1"
+    },
+    {
+      "path": "evidence/F1-bola-wallet-read/02-read-other-wallet.json",
+      "sha256": "a4d6c627bb823b1c2e5383ace4387a97ef8a0bbeb4dd02a285f9663982d7cdfd",
+      "bytes": 652,
+      "finding": "F1"
+    },
+    {
+      "path": "evidence/F2-mass-assignment-kyc/01-profile-before.json",
+      "sha256": "e1af03532f6c5b0acd7bda3199676107b5153084c7e2c8aa8619622df23cbbcd",
+      "bytes": 613,
+      "finding": "F2"
+    },
+    {
+      "path": "evidence/F2-mass-assignment-kyc/02-patch-kyc-tier.json",
+      "sha256": "2ff2e748affca89df156fb65c0c20970e7acd2e8acafd5c13dacac1a67aff8f6",
+      "bytes": 685,
+      "finding": "F2"
+    },
+    {
+      "path": "evidence/F2-mass-assignment-kyc/03-restore-tier.json",
+      "sha256": "d34f9c5456a53a005e338dda4c30faed33aa376bde81ac62eae11c57c88401da",
+      "bytes": 644,
+      "finding": "F2"
+    },
+    {
+      "path": "evidence/F3-negative-transfer/01-own-balance-before.json",
+      "sha256": "1252dbdb0817f698435fbf359dd66d09c2989549a7b25aa610bfffd4824c70bb",
+      "bytes": 653,
+      "finding": "F3"
+    },
+    {
+      "path": "evidence/F3-negative-transfer/02-send-negative-amount.json",
+      "sha256": "58f53cb4879f4db05582b793891049c560b15a9f582d86a78c38a3cfe12f8239",
+      "bytes": 638,
+      "finding": "F3"
+    },
+    {
+      "path": "evidence/F3-negative-transfer/03-own-balance-after.json",
+      "sha256": "faff20148c4f8e0bc3c3f0f076bf3c741caf9ccf6704e944c3f1a9156ea9753b",
+      "bytes": 760,
+      "finding": "F3"
+    },
+    {
+      "path": "evidence/F3-negative-transfer/04-restore-funds.json",
+      "sha256": "99e42eeba1a29a2c2ac96f6983f8e6b90904e573c03977bf93a0aeba5daf305b",
+      "bytes": 631,
+      "finding": "F3"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/01-own-balance-before.json",
+      "sha256": "3477044eb6a13f5df03244f24baf443541a15abe3e776baeb91698589cf78f77",
+      "bytes": 862,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/02-parallel-transfer-07.json",
+      "sha256": "70a7afa5ac0e7761252156c4adc33a2a6b05e6596f85dcdf99d50e7c04d6307a",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/03-parallel-transfer-09.json",
+      "sha256": "f251a4551ab4e511bc0c4a4c7938aed43fffb4fcf6f792eb6fdfa48bdbd90cc6",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/04-parallel-transfer-04.json",
+      "sha256": "a3f00fd36314c8f9d0d5561a0ce2f8f538c89ea8dba036bab518d1ff12c64f12",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/05-parallel-transfer-08.json",
+      "sha256": "ce2b4c2b49194eb49c5930b5f5c4271117520bfcc3f45c3bb44dab101f5372b7",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/06-parallel-transfer-02.json",
+      "sha256": "1bb620b20d38469c4ee8cb38802581976e7e434ad908c509b8796d49ee72a655",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/07-parallel-transfer-05.json",
+      "sha256": "2fe2fa6cacf6284f463ce294cc2cacd1423bd9777ca1cefd90f5028f2451e4cb",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/08-parallel-transfer-01.json",
+      "sha256": "22a9519c471e9d9e8c95618fd753f7473a818dfa18149eb1aa05e60ba3421775",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/09-parallel-transfer-00.json",
+      "sha256": "933ebcb88bbc2a19033265f948b3ec601151d589d8610d602ce0839579371313",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/10-parallel-transfer-03.json",
+      "sha256": "9e594c63fe0cbb4988e0120ac70cc85c4f32bc4c4c06aedf55a7ed21262c2a74",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/11-parallel-transfer-06.json",
+      "sha256": "244f29cb3af69548bbe4f574ba52d7c7f3aa3d9c7312bc9da40cfa093e427dc6",
+      "bytes": 636,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/12-own-balance-after.json",
+      "sha256": "bf810924d5360cc9dc1cafdf2753f836478ff93678434678e755afe05165acd1",
+      "bytes": 1161,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F4-race-double-spend/summary.json",
+      "sha256": "b4b4bbb73fe7edb3785e5dbbe4c099c5b950d540171ab315616676205b35f24e",
+      "bytes": 125,
+      "finding": "F4"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/01-login-second-account.json",
+      "sha256": "398a3c5aa0d7be8796713525aeea071d113f8f949bc821742bef404d8a9ce0a4",
+      "bytes": 550,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/02-guess-000.json",
+      "sha256": "47834e56bfeb9520527d7e074b382234b9dd13ccc681ee5449fef3fdf908d5f5",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/03-guess-001.json",
+      "sha256": "58c68e368610ae1c59dd20e0d5413117ed7465e0c40f4f295e94980e8ce6c946",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/04-guess-002.json",
+      "sha256": "4f269737cf92da518ed515058a9ae11e4979ac6cf1156b595e07b806d9b5edb0",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/05-guess-003.json",
+      "sha256": "d57591ed15a14f5a502b4d3f20956a0d94b95575167a71676b9e034037555a98",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/06-guess-004.json",
+      "sha256": "7af6365b03b41b871430ae9c7c7515580949af0f645754614ab5e5614f895ce8",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/07-guess-005.json",
+      "sha256": "934874d8d9adc0cff0fdee2f7a002ef0492ec3483a1c018a7f60caf842846da5",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/08-guess-006.json",
+      "sha256": "f9047517dcedc0a08fcc6240292a6a8b0b37a750bef749c7591440a28acb08ba",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/09-guess-007.json",
+      "sha256": "0ab6cbf3ad3df593f2b0caa769a763e1bb244d69e97ff299bb1b065ba4835a27",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/10-guess-059.json",
+      "sha256": "b7b75e6faa3a496c223b8d9801f60f701da1757fa40f54f72e73f0a572bf78f7",
+      "bytes": 501,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/F5-otp-no-lockout/summary.json",
+      "sha256": "3af02a1b766d94eab24e889bf728e5aace9c97052b6e67de3e4dda3d7dfdddd6",
+      "bytes": 154,
+      "finding": "F5"
+    },
+    {
+      "path": "evidence/results.json",
+      "sha256": "c6742e50a2cdb5d4e493bd666a28a19069bb41d5bc86e46e29b8d888fc902c4f",
+      "bytes": 1599,
+      "finding": ""
+    },
+    {
+      "path": "evidence/setup/01-login.json",
+      "sha256": "68bd3125b68267456b812d247f2a489cf35cae8ec5f5ceb2a143159401dfd41c",
+      "bytes": 511,
+      "finding": ""
+    },
+    {
+      "path": "evidence/setup/02-otp.json",
+      "sha256": "2ab25b50268b2d6403db219b1cf86c75bb1a897788edb54d8c12e276b14bbd7a",
+      "bytes": 509,
+      "finding": ""
+    }
+  ]
+}

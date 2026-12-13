@@ -1,0 +1,24 @@
+{
+  "finding": "F5-otp-no-lockout",
+  "step": "guess-000",
+  "time_utc": "2026-12-13T20:35:03.434+00:00",
+  "elapsed_ms": 4.9,
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:5055/api/v1/auth/otp",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F5-otp-no-lockout"
+    },
+    "json": {
+      "challenge_id": "fc7ec5e2a2fbc191",
+      "otp": "0000"
+    }
+  },
+  "response": {
+    "status": 401,
+    "json": {
+      "error": "wrong code"
+    }
+  }
+}

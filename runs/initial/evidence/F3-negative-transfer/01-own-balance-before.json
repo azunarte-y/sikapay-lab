@@ -1,0 +1,27 @@
+{
+  "finding": "F3-negative-transfer",
+  "step": "own-balance-before",
+  "time_utc": "2026-12-13T20:35:02.348+00:00",
+  "elapsed_ms": 3.8,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:5055/api/v1/wallets/W-1001",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F3-negative-transfer",
+      "Authorization": "Bearer 1a13aa\u2026(redacted)"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "balance": 100.0,
+      "ghana_card": "GHA-000000001-1",
+      "owner": "Ama Tester",
+      "phone": "0240000001",
+      "recent": [],
+      "wallet_id": "W-1001"
+    }
+  }
+}

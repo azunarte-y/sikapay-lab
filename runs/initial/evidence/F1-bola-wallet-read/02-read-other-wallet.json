@@ -1,0 +1,27 @@
+{
+  "finding": "F1-bola-wallet-read",
+  "step": "read-other-wallet",
+  "time_utc": "2026-12-13T20:35:02.331+00:00",
+  "elapsed_ms": 4.0,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:5055/api/v1/wallets/W-1002",
+    "headers": {
+      "User-Agent": "sikapay-assessment/1.0",
+      "X-Test-Run": "F1-bola-wallet-read",
+      "Authorization": "Bearer 1a13aa\u2026(redacted)"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "json": {
+      "balance": 2500.0,
+      "ghana_card": "GHA-000000002-2",
+      "owner": "Kofi Mensah",
+      "phone": "0240000002",
+      "recent": [],
+      "wallet_id": "W-1002"
+    }
+  }
+}
